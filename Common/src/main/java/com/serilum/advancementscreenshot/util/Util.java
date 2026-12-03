@@ -1,11 +1,23 @@
 package com.serilum.advancementscreenshot.util;
 
+import com.serilum.advancementscreenshot.config.ConfigHandler;
+
 public class Util {
-	public static boolean takescreenshot = false;
-	public static int cooldown = -1;
-	
+	public static boolean screenshotScheduled = false;
+	public static int ticksUntilScreenshot = 0;
+
 	public static void takeScreenshot() {
-		takescreenshot = true;
-		cooldown = 20;
+		if (screenshotScheduled) {
+			ticksUntilScreenshot = 0;
+		}
+	}
+
+	public static void scheduleScreenshot() {
+		if (screenshotScheduled) {
+			return;
+		}
+
+		screenshotScheduled = true;
+		ticksUntilScreenshot = ConfigHandler.takeScreenshotTickDelay;
 	}
 }
