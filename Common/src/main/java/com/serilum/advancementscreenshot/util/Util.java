@@ -1,16 +1,24 @@
 package com.serilum.advancementscreenshot.util;
 
+import com.serilum.advancementscreenshot.config.ConfigHandler;
 import net.minecraft.network.chat.Component;
 
 public class Util {
-	public static Component activeAdvancementTitle = null;
-	public static boolean takescreenshot = false;
-	public static int cooldown = -1;
-	
-	public static void takeScreenshot(Component advancementTitle) {
-		activeAdvancementTitle = advancementTitle;
+	public static boolean screenshotScheduled = false;
+	public static int ticksUntilScreenshot = 0;
 
-		takescreenshot = true;
-		cooldown = 20;
+	public static void takeScreenshot(Component advancementTitle) {
+		if (screenshotScheduled) {
+			ticksUntilScreenshot = 0;
+		}
+	}
+
+	public static void scheduleScreenshot() {
+		if (screenshotScheduled) {
+			return;
+		}
+
+		screenshotScheduled = true;
+		ticksUntilScreenshot = ConfigHandler.takeScreenshotTickDelay;
 	}
 }
